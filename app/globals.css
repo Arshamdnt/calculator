@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e6e9f5, #0c0e1a);
+  --card: light-dark(#ffffffb8, #171a2cc4);
+  --key: light-dark(#ffffff, #252a42);
+  --ink: light-dark(#171b33, #f0f1fb);
+  --muted: light-dark(#5d6484, #a2a8c8);
+  --accent: #6252f5;
+  --equals: #ff7a59;
+  --glow: light-dark(#a99cff80, #6252f555);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100dvh; display: grid; place-items: center; padding: 16px; color: var(--ink); font-family: var(--font-text), sans-serif;
+  background: radial-gradient(circle at 20% 15%, var(--glow), transparent 45%), radial-gradient(circle at 85% 85%, #ff7a5933, transparent 40%), var(--page); }
+.layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 20px; width: 100%; }
+.card { padding: 20px; border-radius: 32px; background: var(--card); backdrop-filter: blur(24px); border: 1px solid #ffffff2e; box-shadow: 0 30px 70px -30px #10123a80; }
+.calculator { width: min(100%, 400px); }
+button, input { font: inherit; color: inherit; border: 0; background: none; }
+button { cursor: pointer; touch-action: manipulation; transition: transform .15s, filter .15s, background-color .2s; }
+button:hover { filter: brightness(1.08); }
+button:active { transform: scale(.93); }
+:focus-visible { outline: 3px solid var(--equals); outline-offset: 2px; }
+.bar { display: flex; justify-content: space-between; gap: 6px; font-size: .8rem; }
+.bar button { padding: 6px 12px; border-radius: 99px; color: var(--muted); }
+.bar button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.screen { padding: 14px 6px; text-align: right; font-family: var(--font-digits), monospace; }
+.screen small { display: block; min-height: 1.2rem; color: var(--muted); }
+.expression { font-size: 3.2rem; line-height: 1.4; white-space: nowrap; overflow-x: auto; scrollbar-width: none; cursor: text; transition: font-size .2s; }
+.expression.long { font-size: 2rem; }
+.expression span { position: relative; }
+.expression .sep::after { content: ","; color: var(--muted); }
+.caret { box-shadow: inset 2px 0 var(--accent); }
+.caret.end, .expression .end { box-shadow: inset -2px 0 var(--accent); }
+.preview { min-height: 2rem; font-size: 1.2rem; color: var(--muted); overflow-wrap: anywhere; }
+.preview [dir="rtl"] { font: .85rem var(--font-text), sans-serif; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.keys button { height: 64px; border-radius: 22px; background: var(--key); font: 500 1.45rem var(--font-digits), sans-serif; box-shadow: 0 6px 16px -10px #10123a99; }
+.memory button, .science button { height: 40px; border-radius: 14px; font-size: .95rem; }
+.science { grid-template-columns: repeat(5, 1fr); padding-bottom: 2px; }
+.science .angle { grid-column: 1 / -1; font-family: var(--font-text), sans-serif; }
+.drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.drawer > div { overflow: hidden; min-height: 0; }
+.drawer.open { grid-template-rows: 1fr; }
+.keys .utility { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--key)); }
+.keys .operator { background: var(--accent); color: #fff; }
+.keys .equals { background: var(--equals); color: #1d0e0a; }
+.history { width: min(100%, 300px); max-height: 640px; overflow-y: auto; }
+.history header { display: flex; justify-content: space-between; align-items: center; }
+.history header button { font-size: .8rem; color: var(--muted); }
+.history input { width: 100%; border-radius: 12px; padding: 6px 10px; font-size: .85rem; }
+.history input[type="search"] { background: var(--key); margin: 12px 0; }
+.history ol { list-style: none; }
+.history li { padding: 8px 0; border-top: 1px solid #8884; }
+.history li button { width: 100%; text-align: right; padding: 0 10px; font-family: var(--font-digits), monospace; overflow-wrap: anywhere; }
+.history li span, .history li strong { display: block; }
+.history li strong { font-size: 1.35rem; }
+.empty { color: var(--muted); font-size: .9rem; line-height: 1.9; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
